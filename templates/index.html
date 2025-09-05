@@ -15,19 +15,28 @@
 
         <div class="form-container">
             <form id="predictionForm" class="form-grid">
-                {% for field in [
+                {% set csv_fields = [
+                    "Part_length",
                     "Carriageway width in m.",
                     "Year of construction /upgradation",
                     "Study Stretch Chainage",
                     "Avg Rain fall",
                     "Age of Pavement during Evalution Years ",
                     "MDD",
+                    "OMC",
+                    "LL",
+                    "PL",
                     "PI",
+                    "CBR",
                     "SCI",
+                    "SN",
                     "MSN",
                     "CVPD",
+                    "evalution_year",
+                    "evalution_month",
                     "evalution_quarter"
                 ] %}
+                {% for field in csv_fields %}
                 <div class="form-group">
                     <label for="{{ field }}">{{ field | upper }}</label>
                     <input type="number" step="any" id="{{ field }}" name="{{ field }}" required>
@@ -45,6 +54,18 @@
             <div class="result-section" id="resultSection">
                 <h3>Predicted PCI</h3>
                 <div class="result-value" id="resultValue"></div>
+                <h3 style="margin-top:20px; text-align:center;">Entered Values (CSV Order)</h3>
+                <div class="table-wrapper">
+                    <table class="inputs-table" id="inputsTable">
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Value</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
             </div>
 
             <div class="error-message" id="errorMessage"></div>

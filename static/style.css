@@ -167,6 +167,38 @@ body {
     box-shadow: 0 5px 15px rgba(36, 76, 68, 0.1);
 }
 
+.table-wrapper {
+    margin-top: 15px;
+    overflow-x: auto;
+}
+
+.inputs-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.inputs-table th,
+.inputs-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #e6ecea;
+    text-align: left;
+    font-size: 0.95rem;
+}
+
+.inputs-table thead th {
+    background: #244c44;
+    color: #ffffff;
+    position: sticky;
+    top: 0;
+}
+
+.inputs-table tbody tr:nth-child(odd) {
+    background: #f7fbfa;
+}
+
 .error-message {
     background: #d32f2f;
     color: white;

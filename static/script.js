@@ -4,12 +4,18 @@ async function makePrediction() {
     let data = {};
 
     formData.forEach((value, key) => {
+        // send as string; backend casts to float where needed
         data[key] = value;
     });
 
-    document.getElementById("loading").style.display = "block";
-    document.getElementById("resultSection").style.display = "none";
-    document.getElementById("errorMessage").style.display = "none";
+    const loading = document.getElementById("loading");
+    const resultSection = document.getElementById("resultSection");
+    const errorMessage = document.getElementById("errorMessage");
+    const inputsTableBody = document.querySelector("#inputsTable tbody");
+
+    loading.style.display = "block";
+    resultSection.style.display = "none";
+    errorMessage.style.display = "none";
 
     try {
         const response = await fetch("/predict", {
@@ -19,18 +25,35 @@ async function makePrediction() {
         });
 
         const result = await response.json();
-        document.getElementById("loading").style.display = "none";
+        loading.style.display = "none";
 
         if (response.ok) {
-            document.getElementById("resultValue").innerText = result.prediction.toFixed(2);
-            document.getElementById("resultSection").style.display = "block";
+            // Show prediction
+            document.getElementById("resultValue").innerText = Number(result.prediction).toFixed(2);
+
+            // Render inputs echo in CSV order
+            if (result.inputs && Array.isArray(result.inputs)) {
+                inputsTableBody.innerHTML = "";
+                result.inputs.forEach((item) => {
+                    const tr = document.createElement("tr");
+                    const tdName = document.createElement("td");
+                    const tdVal = document.createElement("td");
+                    tdName.textContent = item.name;
+                    tdVal.textContent = item.value;
+                    tr.appendChild(tdName);
+                    tr.appendChild(tdVal);
+                    inputsTableBody.appendChild(tr);
+                });
+            }
+
+            resultSection.style.display = "block";
         } else {
-            document.getElementById("errorMessage").innerText = "Prediction failed: " + result.error;
-            document.getElementById("errorMessage").style.display = "block";
+            errorMessage.innerText = "Prediction failed: " + (result.error || "Unknown error");
+            errorMessage.style.display = "block";
         }
     } catch (error) {
-        document.getElementById("loading").style.display = "none";
-        document.getElementById("errorMessage").innerText = "Error: " + error.message;
-        document.getElementById("errorMessage").style.display = "block";
+        loading.style.display = "none";
+        errorMessage.innerText = "Error: " + error.message;
+        errorMessage.style.display = "block";
     }
 }
